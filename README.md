@@ -2,7 +2,7 @@
 
 **Computer vision that runs in your browser.** Object detection, semantic segmentation and image classification with deep learning models executed on the visitor's own device through ONNX Runtime Web (WebGPU, with a WebAssembly fallback). There is no backend: the site is static files, and images never leave the page.
 
-**Live demo:** https://vision-ai-analyzer.vercel.app
+**Live demo:** https://aouidawajih-vision-ai.vercel.app
 
 ![Object detection](docs/screenshots/detection.png)
 
