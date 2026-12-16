@@ -56,7 +56,7 @@ export function Home() {
   const pipeline = [
     ["PyTorch", t("pretrained weights (torchvision, Ultralytics)", "poids pré-entraînés (torchvision, Ultralytics)")],
     ["ONNX", t("export, opset 17, fixed input shape", "export, opset 17, taille d'entrée fixe")],
-    [t("Validation", "Validation"), t("ONNX vs PyTorch outputs, then browser vs Python results, in CI", "sorties ONNX contre PyTorch, puis navigateur contre Python, en CI")],
+    [t("Validation", "Validation"), t("ONNX vs PyTorch (locally, in Docker), then browser vs Python reference (CI)", "ONNX contre PyTorch (en local, sous Docker), puis navigateur contre la référence Python (CI)")],
     ["ONNX Runtime Web", t("in a Web Worker, WebGPU with WASM fallback", "dans un Web Worker, WebGPU avec repli WASM")],
   ];
 
