@@ -28,7 +28,7 @@ jobs:
       - name: Download models (checked against the SHA-256 in the manifest)
         working-directory: web
         run: node scripts/fetch-models.mjs
-      - name: Install (no PyTorch in CI: parity with PyTorch is tested locally)
+      - name: "Install (no PyTorch in CI: parity with PyTorch is tested locally)"
         run: pip install onnxruntime==1.22.0 "numpy<2.3" pillow==11.2.1 pytest==8.4.1
       - name: Pytest
         working-directory: ml
