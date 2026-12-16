@@ -1,0 +1,22 @@
+# dependencies / builds
+node_modules/
+.next/
+out/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# generated at install/build time (see web/scripts)
+web/public/ort/
+web/public/models/*.onnx
+
+# tests
+web/playwright-report/
+web/test-results/
+__pycache__/
+.pytest_cache/
+
+# local
+.env
+.env.*
+.DS_Store
+.vercel

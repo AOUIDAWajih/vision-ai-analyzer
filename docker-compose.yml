@@ -1,0 +1,35 @@
+# Local development: nothing to install on the host but Docker.
+#   docker compose up -d web        -> http://localhost:3000
+#   docker compose run --rm ml ...  -> export / test the models
+services:
+  web:
+    image: node:22
+    working_dir: /app
+    command: sh -c "npm i -g npm@11 --silent && npm install --no-audit --no-fund && npm run dev -- -H 0.0.0.0"
+    environment:
+      WATCHPACK_POLLING: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web:/app
+      - web_node_modules:/app/node_modules
+      - web_next:/app/.next
+
+  ml:
+    build: ./ml
+    image: vision-ml
+    working_dir: /work/ml
+    volumes:
+      - .:/work
+      - export_cache:/tmp/vision-export
+      - torch_cache:/root/.cache
+    profiles: ["ml"]
+
+volumes:
+  web_node_modules:
+  web_next:
+  export_cache:
+    name: vision-export-cache
+  torch_cache:
+    name: vision-torch-cache

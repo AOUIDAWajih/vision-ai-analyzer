@@ -1,0 +1,38 @@
+{
+  "name": "vision-ai-analyzer-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "postinstall": "node scripts/copy-ort-wasm.mjs",
+    "models": "node scripts/fetch-models.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/fetch-models.mjs",
+    "build": "next build",
+    "serve": "serve out -l 3000 -c ../serve.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "lucide-react": "^1.55.0",
+    "next": "16.5.2",
+    "onnxruntime-web": "1.31.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.2",
+    "serve": "^14",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^4"
+  }
+}

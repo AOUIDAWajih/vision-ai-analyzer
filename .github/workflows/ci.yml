@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ml:
+    name: ML checks (ONNX files, reference processing)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Download models (checked against the SHA-256 in the manifest)
+        working-directory: web
+        run: node scripts/fetch-models.mjs
+      - name: Install (no PyTorch in CI: parity with PyTorch is tested locally)
+        run: pip install onnxruntime==1.22.0 "numpy<2.3" pillow==11.2.1 pytest==8.4.1
+      - name: Pytest
+        working-directory: ml
+        run: python -m pytest -v
+
+  web:
+    name: Web (lint, types, unit, build, browser)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests (Vitest)
+        run: npm test
+      - name: Build (static export, downloads the models)
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests (WASM + software WebGPU, results compared with Python)
+        run: npx playwright test --project=chromium-wasm --project=chromium-webgpu
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: web/playwright-report
+          retention-days: 7
